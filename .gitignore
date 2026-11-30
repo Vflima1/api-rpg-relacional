@@ -1,0 +1,10 @@
+# Backend
+backend/target/
+backend/data/
+*.mv.db
+*.lock.db
+*.trace.db
+# IDEs
+.idea/
+.vscode/
+*.iml

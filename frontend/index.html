@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventário de RPG</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>⚔️ Inventário de RPG</h1>
+    <span id="api-status" class="api-status" title="Estado da conexão com a API">Conectando…</span>
+  </header>
+
+  <main>
+    <div id="alert-area" class="alert-area" aria-live="assertive"></div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" data-tab="itens" aria-selected="true">Itens</button>
+      <button class="tab" role="tab" data-tab="categorias" aria-selected="false">Categorias</button>
+    </nav>
+
+    <!-- ============ ITENS ============ -->
+    <section id="tab-itens" class="panel">
+      <div class="toolbar">
+        <input id="busca" type="search" placeholder="Buscar item por nome…" aria-label="Buscar item por nome" maxlength="100">
+        <button id="btn-novo-item" class="btn primary" type="button">+ Novo item</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="tabela-itens">
+          <thead>
+            <tr>
+              <th>ID</th><th>Nome</th><th>Raridade</th><th class="num">Preço</th>
+              <th class="num">Nível mín.</th><th>Categoria</th><th class="acoes">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-itens"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ CATEGORIAS ============ -->
+    <section id="tab-categorias" class="panel" hidden>
+      <form id="form-categoria" class="toolbar" novalidate>
+        <div class="field grow">
+          <label for="cat-nome">Nova categoria <span class="req" title="obrigatório">*</span></label>
+          <input id="cat-nome" name="nome" type="text" maxlength="50" autocomplete="off" placeholder="Ex.: Consumível">
+          <small class="error" data-error-for="nome"></small>
+        </div>
+        <button id="btn-add-categoria" class="btn primary" type="submit">Adicionar</button>
+      </form>
+
+      <div class="table-wrap">
+        <table id="tabela-categorias">
+          <thead><tr><th>ID</th><th>Nome</th><th class="acoes">Ações</th></tr></thead>
+          <tbody id="tbody-categorias"></tbody>
+        </table>
+      </div>
+      <p class="hint">Uma categoria só pode ser excluída se não tiver itens vinculados.</p>
+    </section>
+  </main>
+
+  <!-- ============ FORMULÁRIO DE ITEM (cadastro/edição) ============ -->
+  <dialog id="dialog-item" aria-labelledby="dialog-titulo">
+    <form id="form-item" novalidate>
+      <h2 id="dialog-titulo">Novo item</h2>
+      <div id="form-alert" class="alert-area"></div>
+
+      <div class="field">
+        <label for="f-nome">Nome <span class="req" title="obrigatório">*</span></label>
+        <input id="f-nome" name="nome" type="text" maxlength="100" autocomplete="off">
+        <small class="error" data-error-for="nome"></small>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="f-raridade">Raridade <span class="req" title="obrigatório">*</span></label>
+          <select id="f-raridade" name="raridade">
+            <option value="">Selecione…</option>
+            <option value="COMUM">Comum</option>
+            <option value="INCOMUM">Incomum</option>
+            <option value="RARO">Raro</option>
+            <option value="EPICO">Épico</option>
+            <option value="LENDARIO">Lendário</option>
+          </select>
+          <small class="error" data-error-for="raridade"></small>
+        </div>
+
+        <div class="field">
+          <label for="f-categoria">Categoria <span class="req" title="obrigatório">*</span></label>
+          <select id="f-categoria" name="categoria">
+            <option value="">Carregando…</option>
+          </select>
+          <small class="error" data-error-for="categoria"></small>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="f-preco">Preço (R$) <span class="req" title="obrigatório">*</span></label>
+          <input id="f-preco" name="preco" type="number" step="0.01" min="0" inputmode="decimal">
+          <small class="error" data-error-for="preco"></small>
+        </div>
+
+        <div class="field">
+          <label for="f-nivel">Nível mínimo (1–100)</label>
+          <input id="f-nivel" name="nivelMinimo" type="number" step="1" min="1" max="100" placeholder="1">
+          <small class="error" data-error-for="nivelMinimo"></small>
+        </div>
+      </div>
+
+      <p class="hint"><span class="req">*</span> campos obrigatórios</p>
+
+      <div class="dialog-actions">
+        <button type="button" id="btn-cancelar" class="btn">Cancelar</button>
+        <button type="submit" id="btn-salvar" class="btn primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Scripts classicos (nao "module"): assim a pagina tambem funciona abrindo o arquivo direto (file://) -->
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

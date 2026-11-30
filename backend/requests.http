@@ -1,0 +1,112 @@
+@host = http://localhost:8081/api
+
+### ===== CATEGORIAS =====
+
+### Listar categorias (200) - ja vem populadas: 1 Arma, 2 Armadura, 3 Poção, 4 Acessório, 5 Material
+GET {{host}}/categorias
+
+### Buscar categoria por ID (200)
+GET {{host}}/categorias/1
+
+### Categoria inexistente (404)
+GET {{host}}/categorias/999
+
+### Criar categoria (201)
+POST {{host}}/categorias
+Content-Type: application/json
+
+{ "nome": "Consumível" }
+
+### Categoria sem nome (400)
+POST {{host}}/categorias
+Content-Type: application/json
+
+{ "nome": "   " }
+
+### Categoria duplicada (409)
+POST {{host}}/categorias
+Content-Type: application/json
+
+{ "nome": "arma" }
+
+### ===== ITENS =====
+
+### Criar item (201)
+POST {{host}}/itens
+Content-Type: application/json
+
+{
+  "nome": "Espada Flamejante",
+  "raridade": "EPICO",
+  "preco": 1500.00,
+  "nivelMinimo": 20,
+  "categoria": { "id": 1 }
+}
+
+### Criar item sem nivelMinimo (201, assume 1)
+POST {{host}}/itens
+Content-Type: application/json
+
+{
+  "nome": "Poção de Cura Maior",
+  "raridade": "INCOMUM",
+  "preco": 45.90,
+  "categoria": { "id": 3 }
+}
+
+### Listar todos - ja inclui a categoria (200)
+GET {{host}}/itens
+
+### Filtrar por nome (200)
+GET {{host}}/itens?nome=espada
+
+### Buscar por ID (200)
+GET {{host}}/itens/1
+
+### Item inexistente (404)
+GET {{host}}/itens/999
+
+### Atualizar (200)
+PUT {{host}}/itens/1
+Content-Type: application/json
+
+{
+  "nome": "Espada Flamejante +1",
+  "raridade": "LENDARIO",
+  "preco": 3000.00,
+  "nivelMinimo": 25,
+  "categoria": { "id": 1 }
+}
+
+### Validacao (400) - varios campos
+POST {{host}}/itens
+Content-Type: application/json
+
+{ "nome": "", "preco": -5, "nivelMinimo": 500 }
+
+### Categoria inexistente (400 apontando o campo "categoria")
+POST {{host}}/itens
+Content-Type: application/json
+
+{ "nome": "Escudo Misterioso", "raridade": "RARO", "preco": 100, "categoria": { "id": 999 } }
+
+### Raridade invalida (400)
+POST {{host}}/itens
+Content-Type: application/json
+
+{ "nome": "Escudo Misterioso", "raridade": "SUPREMO", "preco": 100, "categoria": { "id": 2 } }
+
+### Nome duplicado (409)
+POST {{host}}/itens
+Content-Type: application/json
+
+{ "nome": "Espada Flamejante +1", "raridade": "RARO", "preco": 100, "categoria": { "id": 1 } }
+
+### Excluir categoria com itens vinculados (409)
+DELETE {{host}}/categorias/1
+
+### Remover item (204)
+DELETE {{host}}/itens/1
+
+### Rota inexistente (404 em JSON)
+GET {{host}}/naoexiste
