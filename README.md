@@ -14,7 +14,7 @@ rpg-inventario/
 
 ## Como executar
 
-Pré-requisitos: **JDK 17 ou superior (testado a partir do 17; funciona com 21 e 25)** e **Maven 3.8+** (e um navegador). Nenhum banco para instalar: o H2 já vem embutido.
+Pré-requisitos: **JDK 17 ou superior (testado com Java 25)** e **Maven 3.8+** (e um navegador). Nenhum banco para instalar: o H2 já vem embutido.
 
 ### 1) Subir a API
 
